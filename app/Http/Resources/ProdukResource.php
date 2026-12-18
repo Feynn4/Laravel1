@@ -15,10 +15,11 @@ class ProdukResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'          => $this->id,
+            'id' => $this->id,
             'nama_produk' => $this->nama_produk,
-            'harga'       => $this->harga,
-            'stok'        => $this->stok,
+            'harga' => $this->harga,
+            'stok' => $this->stok,
+            'kategori' => $this->whenLoaded('kategori', fn() => $this->kategori?->nama),
             'dibuat_pada' => $this->created_at,
         ];
     }

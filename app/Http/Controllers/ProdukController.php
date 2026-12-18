@@ -11,22 +11,16 @@ use App\Http\Requests\UpdateProdukRequest;
 
 class ProdukController extends Controller
 {
-    /**
-     * Menampilkan daftar produk dari database dengan pagination.
-     */
     public function index()
     {
-        $produk = Produk::paginate(10);
+        $produk = Produk::with('kategori')->paginate(10);
 
         return new ProdukCollection($produk);
     }
 
-    /**
-     * Menampilkan detail satu produk.
-     */
     public function show($id)
     {
-        $produk = Produk::find($id);
+        $produk = Produk::with('kategori')->find($id);
 
         if (!$produk) {
             return response()->json([
@@ -37,21 +31,16 @@ class ProdukController extends Controller
         return new ProdukResource($produk);
     }
 
-    /**
-     * Menyimpan produk baru dengan validasi FormRequest.
-     */
     public function store(StoreProdukRequest $request)
     {
         $produk = Produk::create($request->validated());
+        $produk->load('kategori');
 
         $resource = new ProdukResource($produk);
 
         return $resource->response()->setStatusCode(201);
     }
 
-    /**
-     * Memperbarui data produk (mendukung PUT maupun PATCH via FormRequest).
-     */
     public function update(UpdateProdukRequest $request, $id)
     {
         $produk = Produk::find($id);
@@ -63,13 +52,11 @@ class ProdukController extends Controller
         }
 
         $produk->update($request->validated());
+        $produk->load('kategori');
 
         return new ProdukResource($produk);
     }
 
-    /**
-     * Menghapus produk menggunakan Soft Delete.
-     */
     public function destroy($id)
     {
         $produk = Produk::find($id);

@@ -9,6 +9,10 @@ class KategoriSeeder extends Seeder
 {
     public function run(): void
     {
-        Kategori::factory()->count(10)->create();
+        $daftar = ['Elektronik', 'Pakaian', 'Makanan', 'Minuman', 'Buku'];
+
+        foreach ($daftar as $nama) {
+            Kategori::create(['nama' => $nama]);
+        }
     }
 }

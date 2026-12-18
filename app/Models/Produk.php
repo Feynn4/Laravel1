@@ -14,5 +14,10 @@ class Produk extends Model
 
     // protected $table = 'produk'; // Aktifkan baris ini jika nama tabel di database bukan jamak (produks)
 
-    protected $fillable = ['nama_produk', 'harga', 'stok'];
+   protected $fillable = ['nama_produk', 'harga', 'stok', 'kategori_id'];
+
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class);
+    }
 }
